@@ -1,0 +1,255 @@
+/* General Body & Typography */
+:root {
+    --primary-color: #570808; /* Dark Brown (Coffee-like) */
+    --secondary-color: #c73b42; /* Lighter Brown/Taupe */
+    --accent-color: #363535; /* Medium Brown */
+    --light-bg: #f7f3ed; /* Creamy Background */
+    --dark-text: #161515;
+    --light-text: #F5F5DC;
+    --border-color: #D7CCC8; /* Light Greyish Brown */
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top for longer lists */
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Container */
+.container {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-medium);
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 50px; /* Space from top */
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.app-header .tagline {
+    font-size: 1.1em;
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+/* Task Input Section */
+.task-input-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#taskInput {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1.1em;
+    color: var(--dark-text);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#taskInput::placeholder {
+    color: var(--secondary-color);
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(93, 64, 55, 0.2); /* Soft focus ring */
+}
+
+#addTaskBtn {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border: none;
+    border-radius: 8px;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+#addTaskBtn i {
+    font-size: 1.2em;
+}
+
+#addTaskBtn:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+#addTaskBtn:active {
+    transform: translateY(0);
+    background-color: var(--primary-color);
+}
+
+/* Task List */
+.task-list-section {
+    margin-bottom: 30px;
+}
+
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    word-break: break-word; /* Prevents long words from overflowing */
+}
+
+.task-item:last-child {
+    margin-bottom: 0;
+}
+
+.task-item.completed {
+    background-color: var(--light-bg);
+    opacity: 0.8;
+    border-color: var(--accent-color);
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--secondary-color);
+    font-style: italic;
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    cursor: pointer; /* Indicates it's clickable to complete */
+}
+
+.task-checkbox {
+    margin-right: 15px;
+    width: 20px; /* Custom checkbox size */
+    height: 20px;
+    min-width: 20px; /* Prevent shrinking */
+    min-height: 20px;
+    border: 2px solid var(--primary-color);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.task-item.completed .task-checkbox {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--light-text); /* Checkmark color */
+    font-size: 0.9em;
+}
+
+.task-text {
+    font-size: 1.1em;
+    line-height: 1.4;
+    color: var(--dark-text);
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 1.3em;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    color: #DC3545; /* Red for delete */
+    transform: scale(1.1);
+}
+
+/* Footer */
+.app-footer {
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    margin-top: 40px;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+        align-items: stretch; /* Stretch on smaller screens */
+    }
+
+    .container {
+        padding: 25px;
+        margin-top: 0; /* No top margin on small screens */
+        border-radius: 0; /* Full width */
+        box-shadow: none;
+        min-height: 100vh; /* Fill entire height */
+    }
+
+    .app-header h1 {
+        font-size: 2em;
+    }
+
+    .task-input-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #addTaskBtn {
+        width: 100%;
+        justify-content: center; /* Center text and icon */
+    }
+
+    .task-item {
+        padding: 12px 15px;
+    }
+
+    .task-text {
+        font-size: 1em;
+    }
+
+    .task-checkbox {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        min-height: 18px;
+    }
+}
